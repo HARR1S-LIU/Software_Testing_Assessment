@@ -15,6 +15,8 @@ import java.nio.charset.StandardCharsets;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 /**
  * Drives the whole API in-process with the {@code inmemory} profile (in-memory S3 and DynamoDB
@@ -69,11 +71,13 @@ class ShipmentApiIntegrationTest {
 
         // Test GET /shipments/{ref}
         mvc.perform(get("/shipments/{shipmentRef}", shipment.shipmentRef()))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.manifestKey").value(shipment.manifestKey()));
 
         // Test GET /shipments/{ref}/manifest
         mvc.perform(get("/shipments/{shipmentRef}/manifest", shipment.shipmentRef()))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(content().bytes(testManifest));
 
         // Test GET /carriers/{carrierId}/shipments
         mvc.perform(get("/carriers/{carrierId}/shipments", shipment.carrierId()))

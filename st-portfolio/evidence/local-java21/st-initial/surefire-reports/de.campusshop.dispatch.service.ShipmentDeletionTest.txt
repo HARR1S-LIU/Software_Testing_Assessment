@@ -1,0 +1,17 @@
+-------------------------------------------------------------------------------
+Test set: de.campusshop.dispatch.service.ShipmentDeletionTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.050 s <<< FAILURE! -- in de.campusshop.dispatch.service.ShipmentDeletionTest
+de.campusshop.dispatch.service.ShipmentDeletionTest.deleteRemovesBothIndexAndArchivedManifest -- Time elapsed: 0.050 s <<< FAILURE!
+Wanted but not invoked:
+manifestArchive.remove(
+    "manifests/carrier/ref.json"
+);
+-> at de.campusshop.dispatch.service.ShipmentDeletionTest.deleteRemovesBothIndexAndArchivedManifest(ShipmentDeletionTest.java:25)
+Actually, there were zero interactions with this mock.
+
+	at de.campusshop.dispatch.service.ShipmentDeletionTest.deleteRemovesBothIndexAndArchivedManifest(ShipmentDeletionTest.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

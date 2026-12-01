@@ -1,0 +1,49 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify baseline suite
+        run: mvn -B clean verify
+      - name: Retain test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baseline-reports
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+            target/jacoco.exec
+          if-no-files-found: error
+          retention-days: 90
+  st:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify st suite
+        run: mvn -B -Pst-tests clean verify
+      - name: Retain test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: st-reports
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+            target/jacoco.exec
+          if-no-files-found: error
+          retention-days: 90

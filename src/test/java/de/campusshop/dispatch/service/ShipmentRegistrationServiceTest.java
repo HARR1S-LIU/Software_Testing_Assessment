@@ -102,13 +102,14 @@ class ShipmentRegistrationServiceTest {
         ShipmentRecord record = service.register(testManifest, testRawManifest);
 
         // parcel 1 = (4.5 + (1.20 x 2.5)) x 1.10 = 8.25
-        // parcel 2 = (3.10 + (0.85 x 4.5)) x 1.10 = 5.28
+        // parcel 2 = (3.10 + (0.85 x 2.0)) x 1.10 = 5.28
         // totalCharge expected: 8.25 + 5.28 = 13.53
 
         assertThat(record.parcels().get(0).charge()).isEqualByComparingTo("8.25");
         assertThat(record.parcels().get(1).charge()).isEqualByComparingTo("5.28");
         assertThat(record.totalCharge()).isEqualByComparingTo("13.53");
 
+        assertThat(record.registeredAt()).isEqualTo(clock.instant());
         verify(archive).archive(record.manifestKey(), testRawManifest);
         verify(shipments).put(any(ShipmentItem.class));
     }
@@ -148,10 +149,11 @@ class ShipmentRegistrationServiceTest {
         ParcelCharge parcelCharge = record.parcels().getFirst();
 
         // Assert
-        assertThat(tariffClient.findTariff(parcelCharge.tariffCode())).isEmpty();
-        assertThat(parcelCharge.rating().equals(Rating.UNRATED));
-        assertThat(record.parcelCount() == 1);
-        assertThat(record.totalCharge().equals(BigDecimal.ZERO));
+        assertThat(parcelCharge.tariffCode()).isEqualTo("TRF-0");
+        assertThat(parcelCharge.rating()).isEqualTo(Rating.UNRATED);
+        assertThat(parcelCharge.charge()).isNull();
+        assertThat(record.parcelCount()).isEqualTo(1);
+        assertThat(record.totalCharge()).isEqualByComparingTo(BigDecimal.ZERO);
     }
 
     @Test

@@ -1,0 +1,8 @@
+{
+  "manifestNo": "03d5cfdb-92eb-449a-ac88-e889ab6d4264",
+  "carrier": {"carrierId": "71f2eda6-8dc4-44cf-93f7-097053c7e1e0", "name": "ST Test Carrier", "contactEmail": "ops@example.com"},
+  "dispatchDate": "2026-11-20",
+  "originWarehouse": "EDI-01",
+  "parcels": [{"tariffCode":"TRF-1","weightKg":2.5},{"tariffCode":"TRF-350","weightKg":1.0}],
+  "carrierInternalNotes": "Preserve  two spaces and this field"
+}

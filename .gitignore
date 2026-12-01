@@ -3,3 +3,10 @@ target/
 *.iml
 *.tar
 .DS_Store
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials

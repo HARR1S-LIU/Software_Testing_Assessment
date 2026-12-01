@@ -1,0 +1,21 @@
+[1/9] mvn clean package && docker build
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+  OK    image ilp:cw2 built
+[2/9] docker save (the tar that goes into your submission zip)
+  OK    ilp_submission_image.tar written (165M)
+[3/9] docker rmi + docker load (the marker only ever sees the tar)
+  OK    image restored from the tar alone
+[4/9] docker compose up localstack + aws-init + tariff-service (marking mode)
+  OK    LocalStack up, bucket + table created, tariff service running
+[5/9] docker run on the Compose network (marker-style env vars)
+  OK    container ilp-marker-test running, service under test: http://localhost:55001
+[6/9] waiting for GET /actuator/health = UP (timeout 180s)
+  OK    service is UP
+[7/9] POST /dispatch/manifests (marked request P3)
+  OK    P3: 201 — response matches the spec sample
+[8/9] GET /carriers/{carrierId}/shipments (the shipment is indexed, P7)
+  OK    P7: 200 — response matches the spec sample
+[9/9] teardown
+  OK    container and environment removed (the marker discards them too)
+RESULT: PASSED — ilp_submission_image.tar reproduces the marker's run end to end; finish with the checklist in Appendix H.

@@ -11,6 +11,7 @@ import software.amazon.awssdk.services.dynamodb.model.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -112,8 +113,14 @@ public class DynamoShipmentRepository implements ShipmentRepository {
                 .expressionAttributeValues(Map.of(":value", AttributeValue.builder().s(carrierId).build()))
                 .build();
 
-        QueryResponse response = dynamo.query(request);
-        return response.items().stream()
+        List<Map<String, AttributeValue>> items = new ArrayList<>();
+        QueryResponse response;
+        do {
+            response = dynamo.query(request);
+            items.addAll(response.items());
+            request = request.toBuilder().exclusiveStartKey(response.lastEvaluatedKey()).build();
+        } while (!response.lastEvaluatedKey().isEmpty());
+        return items.stream()
                 .map(shipment -> new ShipmentItem(
                         shipment.get("shipmentRef").s(),
                         shipment.get("manifestNo").s(),

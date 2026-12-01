@@ -33,12 +33,12 @@ public class ManifestMapper {
         );
     }
 
-    /** One priced parcel. For an UNRATED parcel all tariff fields and the charge are null. */
+    /** One priced parcel. For an UNRATED parcel tariff details and the charge are null; the requested code is retained. */
     public ParcelCharge toParcelCharge(RatedParcel parcel) {
         Rating parcelRating = parcel.rating();
         Tariff tariff = parcel.tariff();
         boolean parcelHasNoRating = parcelRating == Rating.UNRATED;
-        String tariffCode = parcelHasNoRating ? null : tariff.code();
+        String tariffCode = parcelHasNoRating ? parcel.tariffCode() : tariff.code();
         String tariffServiceName = parcelHasNoRating ? null : tariff.serviceName();
         BigDecimal tariffBaseFee = parcelHasNoRating ? null : tariff.baseFee();
         BigDecimal tariffPricePerkg = parcelHasNoRating ? null : tariff.pricePerKg();

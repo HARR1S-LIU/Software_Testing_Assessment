@@ -87,7 +87,7 @@ public class ShipmentRegistrationService {
                 manifest.manifestNo(),
                 carrierID,
                 manifest.dispatchDate(),
-                Clock.systemUTC().instant(),
+                clock.instant(),
                 ShipmentState.REGISTERED,
                 parcelCount,
                 totalCharge,

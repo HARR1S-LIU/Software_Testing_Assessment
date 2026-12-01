@@ -61,9 +61,9 @@ public class ShipmentQueryService {
     }
 
     public void delete(String shipmentRef) {
-        if (shipments.get(shipmentRef).isEmpty()) {
-            throw new ShipmentNotFoundException(shipmentRef);
-        }
+        ShipmentItem item = shipments.get(shipmentRef)
+                .orElseThrow(() -> new ShipmentNotFoundException(shipmentRef));
+        archive.remove(item.manifestKey());
         shipments.remove(shipmentRef);
     }
 }

@@ -1,0 +1,154 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24706 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------< de.campusshop:dispatch-manifest-hub >-----------------
+[INFO] Building dispatch-manifest-hub cw2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ dispatch-manifest-hub ---
+[INFO] Deleting /Users/liuhao/Downloads/Informatics Large Practical/ILP-CW2/target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ dispatch-manifest-hub ---
+[INFO] argLine set to "-javaagent:/Users/liuhao/Documents/Codex/2026-12-01/1-background-this-is-a-spring/work/m2/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/Users/liuhao/Downloads/Informatics Large Practical/ILP-CW2/target/jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dispatch-manifest-hub ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ dispatch-manifest-hub ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 40 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dispatch-manifest-hub ---
+[INFO] skip non existing resourceDirectory /Users/liuhao/Downloads/Informatics Large Practical/ILP-CW2/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ dispatch-manifest-hub ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/liuhao/Downloads/Informatics Large Practical/ILP-CW2/ST-test/src/test/java/de/campusshop/dispatch/repository/DynamoShipmentRepositoryTest.java: /Users/liuhao/Downloads/Informatics Large Practical/ILP-CW2/ST-test/src/test/java/de/campusshop/dispatch/repository/DynamoShipmentRepositoryTest.java使用了未经检查或不安全的操作。
+[INFO] /Users/liuhao/Downloads/Informatics Large Practical/ILP-CW2/ST-test/src/test/java/de/campusshop/dispatch/repository/DynamoShipmentRepositoryTest.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ dispatch-manifest-hub ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.937 s <<< FAILURE! -- in de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest
+[ERROR] de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.carrierQueryReadsEveryPageAndOrdersByDate -- Time elapsed: 0.019 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  ["later"]
+to contain exactly (and in same order):
+  ["earlier", "later"]
+but could not find the following elements:
+  ["earlier"]
+
+	at de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.carrierQueryReadsEveryPageAndOrdersByDate(DynamoShipmentRepositoryTest.java:41)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running de.campusshop.dispatch.mapper.ManifestMapperTest
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.007 s <<< FAILURE! -- in de.campusshop.dispatch.mapper.ManifestMapperTest
+[ERROR] de.campusshop.dispatch.mapper.ManifestMapperTest.unratedParcelKeepsCodeAndHasNoPriceFields -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "UNKNOWN"
+ but was: null
+	at de.campusshop.dispatch.mapper.ManifestMapperTest.unratedParcelKeepsCodeAndHasNoPriceFields(ManifestMapperTest.java:16)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running de.campusshop.dispatch.controller.ManifestRejectionTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+16:22:15.322 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [de.campusshop.dispatch.controller.ManifestRejectionTest]: ManifestRejectionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:22:15.416 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration de.campusshop.dispatch.DispatchApplication for test class de.campusshop.dispatch.controller.ManifestRejectionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-12-01T16:22:15.709Z  INFO 12147 --- [dispatch-manifest-hub] [           main] d.c.d.controller.ManifestRejectionTest   : Starting ManifestRejectionTest using Java 21.0.5 with PID 12147 (started by liuhao in /Users/liuhao/Downloads/Informatics Large Practical/ILP-CW2)
+2026-12-01T16:22:15.709Z  INFO 12147 --- [dispatch-manifest-hub] [           main] d.c.d.controller.ManifestRejectionTest   : The following 1 profile is active: "inmemory"
+2026-12-01T16:22:16.586Z  INFO 12147 --- [dispatch-manifest-hub] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T16:22:16.586Z  INFO 12147 --- [dispatch-manifest-hub] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T16:22:16.592Z  INFO 12147 --- [dispatch-manifest-hub] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-01T16:22:16.597Z  INFO 12147 --- [dispatch-manifest-hub] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 11 ms
+2026-12-01T16:22:16.630Z  INFO 12147 --- [dispatch-manifest-hub] [           main] d.c.d.controller.ManifestRejectionTest   : Started ManifestRejectionTest in 1.137 seconds (process running for 2.798)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.664 s -- in de.campusshop.dispatch.controller.ManifestRejectionTest
+[INFO] Running de.campusshop.dispatch.service.ChargeCalculatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in de.campusshop.dispatch.service.ChargeCalculatorTest
+[INFO] Running de.campusshop.dispatch.service.ShipmentDeletionTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.050 s <<< FAILURE! -- in de.campusshop.dispatch.service.ShipmentDeletionTest
+[ERROR] de.campusshop.dispatch.service.ShipmentDeletionTest.deleteRemovesBothIndexAndArchivedManifest -- Time elapsed: 0.050 s <<< FAILURE!
+Wanted but not invoked:
+manifestArchive.remove(
+    "manifests/carrier/ref.json"
+);
+-> at de.campusshop.dispatch.service.ShipmentDeletionTest.deleteRemovesBothIndexAndArchivedManifest(ShipmentDeletionTest.java:25)
+Actually, there were zero interactions with this mock.
+
+	at de.campusshop.dispatch.service.ShipmentDeletionTest.deleteRemovesBothIndexAndArchivedManifest(ShipmentDeletionTest.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running de.campusshop.dispatch.client.RestTariffClientTest
+2026-12-01T16:22:16.951Z  WARN 12147 --- [dispatch-manifest-hub] [           main] d.c.dispatch.client.RestTariffClient     : Unable to retrieve tariff TRF-1: 500 Internal Server Error: [no body]
+2026-12-01T16:22:16.954Z  WARN 12147 --- [dispatch-manifest-hub] [           main] d.c.dispatch.client.RestTariffClient     : Unable to retrieve tariff MISSING: 404 Not Found: [no body]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in de.campusshop.dispatch.client.RestTariffClientTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ManifestMapperTest.unratedParcelKeepsCodeAndHasNoPriceFields:16 
+expected: "UNKNOWN"
+ but was: null
+[ERROR]   DynamoShipmentRepositoryTest.carrierQueryReadsEveryPageAndOrdersByDate:41 
+Expecting actual:
+  ["later"]
+to contain exactly (and in same order):
+  ["earlier", "later"]
+but could not find the following elements:
+  ["earlier"]
+
+[ERROR]   ShipmentDeletionTest.deleteRemovesBothIndexAndArchivedManifest:25 
+Wanted but not invoked:
+manifestArchive.remove(
+    "manifests/carrier/ref.json"
+);
+-> at de.campusshop.dispatch.service.ShipmentDeletionTest.deleteRemovesBothIndexAndArchivedManifest(ShipmentDeletionTest.java:25)
+Actually, there were zero interactions with this mock.
+
+[INFO] 
+[ERROR] Tests run: 15, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.779 s
+[INFO] Finished at: 2026-12-01T16:22:17Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project dispatch-manifest-hub: There are test failures.
+[ERROR] 
+[ERROR] See /Users/liuhao/Downloads/Informatics Large Practical/ILP-CW2/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
