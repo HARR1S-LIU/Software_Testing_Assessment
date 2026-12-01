@@ -4,6 +4,8 @@
 
 The Dispatch Manifest Hub is a Java Spring Boot REST service for the CampusShop DataHub. It registers carrier manifests, prices parcels through an external tariff service, archives the original JSON in S3, and indexes shipments in DynamoDB. The original ten CW2 test methods remain in `src/test/java`; the fifteen new Software Testing methods are in `ST-test/src/test/java`. The project targets Java 21. Earlier evidence used Java 27; this transferred checkout was reverified on Java 21.0.5 on 1 December 2026.
 
+**Tech stack:** Java 21; Spring Boot REST API; Amazon S3 for original manifest storage; Amazon DynamoDB for shipment indexing and queries; LocalStack for local AWS integration tests; Maven for builds, tests and JaCoCo reports.
+
 **Repository:** https://github.com/HARR1S-LIU/Software_Testing_Assessment.git
 
 ## Learning outcomes
