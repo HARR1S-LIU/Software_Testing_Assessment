@@ -2,7 +2,7 @@ import json, os, subprocess, urllib.request, urllib.error, uuid
 from pathlib import Path
 
 base=os.environ.get('ST_BASE_URL','http://localhost:55000')
-evidence=Path(os.environ.get('ST_EVIDENCE_DIR','st-portfolio/evidence/system'))
+evidence=Path(os.environ.get('ST_EVIDENCE_DIR','ST-portfolio/evidence/system'))
 evidence.mkdir(parents=True,exist_ok=True)
 manifest_no=str(uuid.uuid4())
 carrier_id=str(uuid.uuid4())
