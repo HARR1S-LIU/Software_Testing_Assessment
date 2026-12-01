@@ -18,12 +18,14 @@ A container-level run with the external tariff service and LocalStack passed 15 
 
 ## 4.3 Comparison to Targets
 
-The clean-run target was met locally: 10/10 baseline and 15/15 ST methods passed, with no skips. Selected business logic classes exceed 80% line coverage in the baseline report. The ST report shows `DynamoShipmentRepository` at 77/77 lines (100%) and 10/14 branches (71.4%), meeting the numerical target with mocked AWS responses. `ShipmentQueryService` has only 1/2 branches in the baseline report. T01–T09 have at least partial observations; T10 passed 15 live assertions. The marker-style image build/save/load dry run also passed, strengthening the external-integration evidence. Hosted automation is unverified because the workflow is absent from the linked repository and the connected account has pull-only access.
+The clean-run target was met locally: 10/10 baseline and 15/15 ST methods passed, with no skips. Selected business logic classes exceed 80% line coverage in the baseline report. The ST report shows `DynamoShipmentRepository` at 75/75 lines (100%) and 6/8 branches (75.0%), meeting the numerical target with mocked AWS responses. The revised `ShipmentQueryService` has 24/24 lines and no JaCoCo branches in the baseline report; this does not prove all failure scenarios are covered. T01–T09 have at least partial observations; T10 passed 15 live assertions. The marker-style image build/save/load dry run also passed, strengthening the external-integration evidence. GitHub rejected the push on 1 December 2026 because the stored Personal Access Token lacks the `workflow` scope required to create `.github/workflows/tests.yml`. Repository push permission is available, but this credential cannot publish the workflow. No hosted jobs or artifacts have been verified; hosted CI remains pending.
 
 The separate profile reports cannot be summed into a combined coverage percentage. A 25/25 passing method count describes this selected suite only and is not a reliable estimate of the defect rate in production.
 
 ## 4.4 Achieving Targets
 
-Add a live multi-page carrier query and a concurrent duplicate test. A cleanup-failure test would cover another remaining branch. After the workflow is committed by an account with push access, inspect the hosted jobs and artifacts and record the exact run URL and outcome. Any failure should be retained as evidence, investigated and followed by a repeat run.
+Add a live multi-page carrier query and a concurrent duplicate test. A cleanup-failure test would cover another remaining branch. After the stored credential is updated to permit workflow changes and the commit is pushed, inspect the hosted jobs and artifacts and record the exact run URL and outcome. Any failure should be retained as evidence, investigated and followed by a repeat run.
 
 The live check also found and resolved a deletion defect: 204 removed the indexed shipment but retained its S3 manifest. A regression test and repeated 15-assertion LocalStack run now confirm both stores are cleared. See [system-check evidence](evidence/system-check.md).
+
+Fresh Java 21 evidence and the initial three ST failures are retained in [verification evidence](evidence/verification-2026-12-01.md). The 25/25 total is 10 baseline plus 15 ST methods, not the separate 15 live assertions.

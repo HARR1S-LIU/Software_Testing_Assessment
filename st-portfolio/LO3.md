@@ -1,6 +1,6 @@
 # LO3 — Testing Techniques, Coverage and Results
 
-The test programme uses the [LO2 cases](LO2.md) as its traceability list. The original CW2 suite remains in `src/test/java`; the Software Testing additions run separately from `ST-test/src/test/java`. Both suites were run on 1 December 2026 with Java 27 and cached Maven dependencies.
+The test programme uses the [LO2 cases](LO2.md) as its traceability list. The original CW2 suite remains in `src/test/java`; the Software Testing additions run separately from `ST-test/src/test/java`. Earlier runs used Java 27 and cached Maven dependencies. This transferred checkout was reverified on 1 December 2026 using Java 21.0.5 and an isolated Maven cache.
 
 ## 3.1 Range of Techniques
 
@@ -36,17 +36,19 @@ I assessed the suite using requirement traceability, strength of each assertion,
 | T09 | Pass with mocked DynamoDB pages, ordering, attribute types and keys. LocalStack not checked. |
 | T10 | Pass for 15 live API/LocalStack assertions using a temporary runtime image; the subsequent Dockerfile build/save/load dry run also passed its health, P3 and P7 checks. |
 
-Selected JaCoCo results (covered/total):
+Fresh Java 21 JaCoCo results (covered/total; separate suites):
 
 | Class | Baseline | ST suite |
 | --- | --- | --- |
 | `ShipmentRegistrationService` | 42/44 lines; 2/2 branches | 9/44 lines; 0/2 branches |
-| `ShipmentQueryService` | 22/23 lines; 1/2 branches | 6/23 lines; 0/2 branches |
+| `ShipmentQueryService` | 24/24 lines; no branches | 11/24 lines; no branches |
 | `ManifestReader` | 13/13 lines; 2/2 branches | 12/13 lines; 1/2 branches |
-| `ManifestMapper` | 35/41 lines; 10/10 branches | 20/41 lines; 10/10 branches |
+| `ManifestMapper` | 35/41 lines; 12/12 branches | 20/41 lines; 12/12 branches |
 | `ChargeCalculator` | 5/5 lines; no branches | 5/5 lines; no branches |
 | `RestTariffClient` | 0/14 lines; no branches | 14/14 lines; no branches |
-| `DynamoShipmentRepository` | 0/77 lines; 0/14 branches | 77/77 lines; 10/14 branches |
+| `DynamoShipmentRepository` | 0/75 lines; 0/8 branches | 75/75 lines; 6/8 branches |
+
+Whole-project baseline coverage: 211/361 lines (58.45%) and 24/32 branches (75.00%). ST coverage: 199/361 lines (55.12%) and 21/32 branches (65.63%). These percentages are not combined. Different source implementations change the denominators from the earlier Java 27 evidence.
 
 The ST coverage for DynamoDB is from mocked AWS SDK calls. A separate LocalStack system check validated one live item and S3 object; the coverage percentage itself does not prove that integration.
 
@@ -57,3 +59,9 @@ Tests and review revealed five concrete issues: the UNRATED mapper dropped the t
 The strongest evidence concerns charge calculation, tariff-client failure behaviour, in-memory registration, mocked repository logic and one marker-style deployment. A live multi-page DynamoDB query and concurrent requests remain principal limits. Because the suite uses selected fixtures and no concurrent load, its pass rate is not a statistical estimate of real-world reliability.
 
 A live LocalStack check passed 15 assertions after the deletion fix. It compared the submitted bytes with both the API response and S3 object, inspected the DynamoDB item, checked an UNRATED parcel and duplicate, and confirmed both stores were empty after 204 deletion. A later marker-style dry run built the source in the multistage Dockerfile, saved and reloaded the image, then passed health, P3 and P7 checks. See [system-check evidence](evidence/system-check.md). The dry run checks fewer backing-store details than the 15-assertion check; together they cover distinct risks.
+
+## 3.5 Transferred-checkout verification
+
+GitHub rejected the push on 1 December 2026 because the stored Personal Access Token lacks the `workflow` scope required to create `.github/workflows/tests.yml`. Repository push permission is available, but this credential cannot publish the workflow. No hosted jobs or artifacts have been verified; hosted CI remains pending.
+
+See [fresh verification evidence](evidence/verification-2026-12-01.md). The initial baseline passed 10/10, while ST executed 15 methods with three failures. After restoring the mapper, pagination and archive-deletion fixes and strengthening the existing clock and response assertions, `mvn clean verify` passed 10/10 and `mvn -Pst-tests clean verify` passed 15/15 on Java 21.0.5. All successful results have zero failures, errors and skips. Initial and corrected reports are retained separately. The existing 15-assertion LocalStack and Docker dry-run records are historical evidence and were not rerun in this verification.
