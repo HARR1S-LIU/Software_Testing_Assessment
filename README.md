@@ -1,4 +1,4 @@
-# CW2 Student Template — CampusShop DataHub: Dispatch Manifest Hub
+# CW2 — CampusShop DataHub: Dispatch Manifest Hub
 
 A **starter project** for Coursework 2. The package structure, DTOs, domain model, configuration,
 controllers, the error handler, the simulated tariff client, the in-memory test doubles (so you can
