@@ -62,6 +62,10 @@ A live LocalStack check passed 15 assertions after the deletion fix. It compared
 
 ## 3.5 Transferred-checkout verification
 
-GitHub rejected the push on 1 December 2026 because the stored Personal Access Token lacks the `workflow` scope required to create `.github/workflows/tests.yml`. Repository push permission is available, but this credential cannot publish the workflow. No hosted jobs or artifacts have been verified; hosted CI remains pending.
+Hosted CI is verified: [Actions run 46693032396](https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396) passed both jobs at commit `c923f927e4a0fa4abc999415ec5d9a6169f8902a` on Eclipse Temurin Java 21.0.13.1. Downloaded Surefire reports confirm 10/10 baseline and 15/15 ST methods, with zero failures, errors or skips. Both artifacts contain Surefire XML/text plus JaCoCo HTML, XML, CSV and execution data; the XML and CSV coverage totals agree. See [hosted evidence](evidence/hosted/46693032396/README.md).
 
 See [fresh verification evidence](evidence/verification-2026-12-01.md). The initial baseline passed 10/10, while ST executed 15 methods with three failures. After restoring the mapper, pagination and archive-deletion fixes and strengthening the existing clock and response assertions, `mvn clean verify` passed 10/10 and `mvn -Pst-tests clean verify` passed 15/15 on Java 21.0.5. All successful results have zero failures, errors and skips. Initial and corrected reports are retained separately. The existing 15-assertion LocalStack and Docker dry-run records are historical evidence and were not rerun in this verification.
+
+## 3.6 Hosted coverage inspection
+
+Hosted coverage matches the fresh local Java 21 report: baseline 211/361 lines (58.45%) and 24/32 branches (75.00%); ST 199/361 lines (55.12%) and 21/32 branches (65.63%). In the ST artifact, DynamoDB covers 75/75 lines and 6/8 branches, while the REST tariff client covers 14/14 lines. These are separate suite measurements and mocked AWS coverage is not proof of live integration.

@@ -20,16 +20,18 @@ The live check verified one S3/DynamoDB registration and deletion. Concurrent du
 
 `.github/workflows/tests.yml` defines two independent GitHub Actions jobs on push and pull request. Both use JDK 21 and Maven. The baseline job runs `mvn -B clean verify`; the ST job runs `mvn -B -Pst-tests clean verify`. Each retains Surefire reports and JaCoCo output even if tests fail. Separating the jobs makes the original CW2 suite and the new ST work individually visible.
 
-GitHub rejected the push on 1 December 2026 because the stored Personal Access Token lacks the `workflow` scope required to create `.github/workflows/tests.yml`. Repository push permission is available, but this credential cannot publish the workflow. No hosted jobs or artifacts have been verified; hosted CI remains pending.
+Hosted CI is verified: [Actions run 46693032396](https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396) passed both jobs at commit `c923f927e4a0fa4abc999415ec5d9a6169f8902a` on Eclipse Temurin Java 21.0.13.1. Downloaded Surefire reports confirm 10/10 baseline and 15/15 ST methods, with zero failures, errors or skips. Both artifacts contain Surefire XML/text plus JaCoCo HTML, XML, CSV and execution data; the XML and CSV coverage totals agree. See [hosted evidence](evidence/hosted/46693032396/README.md).
 
 ## 5.3 Test Automation
 
 JUnit 5, Mockito, MockMvc, Maven Surefire and JaCoCo automate both local suites. On 1 December 2026, clean local verification passed 10/10 baseline and 15/15 ST methods with no failures, errors or skips; [evidence](evidence/) holds the separate Surefire summaries and JaCoCo CSVs. The ST suite uses a mock HTTP server for tariff responses and mocked DynamoDB pages, so it is deterministic and independent of Docker.
 
-A real failing run was observed during development when the charge test fixture's weight disagreed with its expected value; the mismatch was fixed and the suite then passed. The pagination test also exposed a first-page-only implementation, which was corrected. A hosted red/green CI demonstration remains open until the workflow can be pushed with a credential that permits workflow changes.
+A real failing run was observed during development when the charge test fixture's weight disagreed with its expected value; the mismatch was fixed and the suite then passed. The pagination test also exposed a first-page-only implementation, which was corrected. The first hosted run passed both jobs. No hosted failure or rerun occurred; the retained three-failure ST run is local evidence, not a hosted red/green demonstration.
 
-The live LocalStack check in [system evidence](evidence/system-check.md) found the deletion defect and passed all 15 assertions after the fix. A later marker-style dry run passed the Dockerfile build, image save/load, health, P3 registration and P7 lookup. Hosted CI is the remaining automation result to verify.
+The live LocalStack check in [system evidence](evidence/system-check.md) found the deletion defect and passed all 15 assertions after the fix. A later marker-style dry run passed the Dockerfile build, image save/load, health, P3 registration and P7 lookup. Both hosted CI jobs and their uploaded reports are now verified; these CI jobs do not rerun the Docker/LocalStack checks.
 
 ## 5.4 Current publication attempt
 
 The transferred checkout omitted the Maven profile, JaCoCo setup, workflow and previously described production fixes. These have been restored and verified on Java 21.0.5. The ST directory is now spelled `ST-test` for case-sensitive hosted runners. The initial ST failures and corrected 25-method result are retained in [verification evidence](evidence/verification-2026-12-01.md). The baseline fixture already used the correct weight in this transfer; only its misleading arithmetic comment needed correction. Existing Boolean assertions now check values, the injected clock is asserted and archived response bytes are compared.
+
+The earlier HTTPS push rejection was resolved by authenticating with the user-provided SSH key and switching the repository remote to SSH. No token or private key was committed. The publication rejection was an authentication limitation, not a failing CI job.

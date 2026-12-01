@@ -1,4 +1,4 @@
-# Java 21 verification and publication attempt — 1 December 2026
+# Java 21 local and hosted verification — 1 December 2026
 
 Source/workflow commit: `7c9b03038791636a6e2deafa32d4cd35574994dd`. A later documentation commit records this evidence.
 
@@ -21,11 +21,11 @@ Baseline: 211/361 lines (58.45%), 24/32 branches (75.00%). ST: 199/361 lines (55
 
 ## Hosted CI check
 
-GitHub rejected the push on 1 December 2026 because the stored Personal Access Token lacks the `workflow` scope required to create `.github/workflows/tests.yml`. Repository push permission is available, but this credential cannot publish the workflow. No hosted jobs or artifacts have been verified; hosted CI remains pending.
+Hosted CI is verified: [Actions run 46693032396](https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396) passed both jobs at commit `c923f927e4a0fa4abc999415ec5d9a6169f8902a` on Eclipse Temurin Java 21.0.13.1. Downloaded Surefire reports confirm 10/10 baseline and 15/15 ST methods, with zero failures, errors or skips. Both artifacts contain Surefire XML/text plus JaCoCo HTML, XML, CSV and execution data; the XML and CSV coverage totals agree. See [hosted evidence](hosted/46693032396/README.md).
 
-Push rejection: `refusing to allow a Personal Access Token to create or update workflow .github/workflows/tests.yml without workflow scope`.
+Historical push rejection: `refusing to allow a Personal Access Token to create or update workflow .github/workflows/tests.yml without workflow scope`. Resolved with the user-provided SSH key; the existing commits were pushed successfully. No hosted test failure was involved.
 
-Actions run URL: unavailable. Baseline hosted status: not run. ST hosted status: not run. Hosted Surefire and JaCoCo artifact inspection: unavailable. A successful local run is not evidence of hosted success.
+Actions run URL: https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396. Baseline hosted status: success (10 tests). ST hosted status: success (15 tests). Both artifacts were downloaded and inspected; metadata, job logs, original artifact ZIPs and an inspection summary are retained under `hosted/46693032396/`. The first hosted attempt passed; no hosted rerun was necessary.
 
 ## Changes and preserved work
 

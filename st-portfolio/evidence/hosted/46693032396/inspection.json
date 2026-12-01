@@ -1,0 +1,534 @@
+{
+  "run_url": "https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396",
+  "commit": "c923f927e4a0fa4abc999415ec5d9a6169f8902a",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "baseline",
+      "status": "success",
+      "url": "https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396/job/142805345501",
+      "java_log_evidence": [],
+      "artifact": {
+        "id": 15512097807,
+        "name": "baseline-reports",
+        "sha256": "6f1a3a7d2a1cb6ca7d1f59bb5a7629bbe0fbd85edb8d22fce3a36106ce48382e",
+        "size": 421718,
+        "files": 128,
+        "coverage_formats": {
+          "xml": true,
+          "csv": true
+        },
+        "html": true,
+        "exec": true
+      },
+      "tests": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "classes": [
+        {
+          "name": "de.campusshop.dispatch.client.SimulationTariffClientTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "de.campusshop.dispatch.controller.ShipmentApiIntegrationTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "de.campusshop.dispatch.service.ShipmentRegistrationServiceTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "java_properties": {
+        "java.specification.version": "21",
+        "java.vendor": "Eclipse Adoptium",
+        "java.version": "21.0.13.1"
+      },
+      "coverage": {
+        "INSTRUCTION": {
+          "covered": 1143,
+          "missed": 659
+        },
+        "BRANCH": {
+          "covered": 24,
+          "missed": 8
+        },
+        "LINE": {
+          "covered": 211,
+          "missed": 150
+        },
+        "COMPLEXITY": {
+          "covered": 89,
+          "missed": 34
+        },
+        "METHOD": {
+          "covered": 77,
+          "missed": 30
+        },
+        "CLASS": {
+          "covered": 34,
+          "missed": 6
+        }
+      },
+      "selected_coverage": {
+        "ChargeCalculator": {
+          "INSTRUCTION": {
+            "covered": 25,
+            "missed": 0
+          },
+          "LINE": {
+            "covered": 5,
+            "missed": 0
+          },
+          "COMPLEXITY": {
+            "covered": 2,
+            "missed": 0
+          },
+          "METHOD": {
+            "covered": 2,
+            "missed": 0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "ShipmentQueryService": {
+          "INSTRUCTION": {
+            "covered": 95,
+            "missed": 15
+          },
+          "LINE": {
+            "covered": 24,
+            "missed": 0
+          },
+          "COMPLEXITY": {
+            "covered": 7,
+            "missed": 3
+          },
+          "METHOD": {
+            "covered": 7,
+            "missed": 3
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "ShipmentRegistrationService": {
+          "INSTRUCTION": {
+            "covered": 163,
+            "missed": 4
+          },
+          "BRANCH": {
+            "covered": 2,
+            "missed": 0
+          },
+          "LINE": {
+            "covered": 42,
+            "missed": 2
+          },
+          "COMPLEXITY": {
+            "covered": 7,
+            "missed": 0
+          },
+          "METHOD": {
+            "covered": 6,
+            "missed": 0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "ManifestReader": {
+          "INSTRUCTION": {
+            "covered": 45,
+            "missed": 0
+          },
+          "BRANCH": {
+            "covered": 2,
+            "missed": 0
+          },
+          "LINE": {
+            "covered": 13,
+            "missed": 0
+          },
+          "COMPLEXITY": {
+            "covered": 4,
+            "missed": 0
+          },
+          "METHOD": {
+            "covered": 3,
+            "missed": 0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "RestTariffClient": {
+          "INSTRUCTION": {
+            "covered": 0,
+            "missed": 48
+          },
+          "LINE": {
+            "covered": 0,
+            "missed": 14
+          },
+          "COMPLEXITY": {
+            "covered": 0,
+            "missed": 3
+          },
+          "METHOD": {
+            "covered": 0,
+            "missed": 3
+          },
+          "CLASS": {
+            "covered": 0,
+            "missed": 1
+          }
+        },
+        "ManifestMapper": {
+          "INSTRUCTION": {
+            "covered": 121,
+            "missed": 14
+          },
+          "BRANCH": {
+            "covered": 12,
+            "missed": 0
+          },
+          "LINE": {
+            "covered": 35,
+            "missed": 6
+          },
+          "COMPLEXITY": {
+            "covered": 10,
+            "missed": 1
+          },
+          "METHOD": {
+            "covered": 4,
+            "missed": 1
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "DynamoShipmentRepository": {
+          "INSTRUCTION": {
+            "covered": 0,
+            "missed": 346
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 8
+          },
+          "LINE": {
+            "covered": 0,
+            "missed": 75
+          },
+          "COMPLEXITY": {
+            "covered": 0,
+            "missed": 11
+          },
+          "METHOD": {
+            "covered": 0,
+            "missed": 7
+          },
+          "CLASS": {
+            "covered": 0,
+            "missed": 1
+          }
+        }
+      },
+      "csv_matches_xml": true,
+      "html_report_verified": true
+    },
+    {
+      "name": "st",
+      "status": "success",
+      "url": "https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396/job/142805346205",
+      "java_log_evidence": [],
+      "artifact": {
+        "id": 15511336957,
+        "name": "st-reports",
+        "sha256": "5d18c046de96a4df33cd184de504587504e35db731e7510562b830a5a4d8924c",
+        "size": 435938,
+        "files": 134,
+        "coverage_formats": {
+          "xml": true,
+          "csv": true
+        },
+        "html": true,
+        "exec": true
+      },
+      "tests": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "classes": [
+        {
+          "name": "de.campusshop.dispatch.controller.ManifestRejectionTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "de.campusshop.dispatch.client.RestTariffClientTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "de.campusshop.dispatch.mapper.ManifestMapperTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "de.campusshop.dispatch.service.ChargeCalculatorTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "de.campusshop.dispatch.service.ShipmentDeletionTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "java_properties": {
+        "java.specification.version": "21",
+        "java.vendor": "Eclipse Adoptium",
+        "java.version": "21.0.13.1"
+      },
+      "coverage": {
+        "INSTRUCTION": {
+          "covered": 1044,
+          "missed": 758
+        },
+        "BRANCH": {
+          "covered": 21,
+          "missed": 11
+        },
+        "LINE": {
+          "covered": 199,
+          "missed": 162
+        },
+        "COMPLEXITY": {
+          "covered": 66,
+          "missed": 57
+        },
+        "METHOD": {
+          "covered": 57,
+          "missed": 50
+        },
+        "CLASS": {
+          "covered": 32,
+          "missed": 8
+        }
+      },
+      "selected_coverage": {
+        "ChargeCalculator": {
+          "INSTRUCTION": {
+            "covered": 25,
+            "missed": 0
+          },
+          "LINE": {
+            "covered": 5,
+            "missed": 0
+          },
+          "COMPLEXITY": {
+            "covered": 2,
+            "missed": 0
+          },
+          "METHOD": {
+            "covered": 2,
+            "missed": 0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "ShipmentQueryService": {
+          "INSTRUCTION": {
+            "covered": 35,
+            "missed": 75
+          },
+          "LINE": {
+            "covered": 11,
+            "missed": 13
+          },
+          "COMPLEXITY": {
+            "covered": 3,
+            "missed": 7
+          },
+          "METHOD": {
+            "covered": 3,
+            "missed": 7
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "ShipmentRegistrationService": {
+          "INSTRUCTION": {
+            "covered": 25,
+            "missed": 142
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 2
+          },
+          "LINE": {
+            "covered": 9,
+            "missed": 35
+          },
+          "COMPLEXITY": {
+            "covered": 2,
+            "missed": 5
+          },
+          "METHOD": {
+            "covered": 2,
+            "missed": 4
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "ManifestReader": {
+          "INSTRUCTION": {
+            "covered": 43,
+            "missed": 2
+          },
+          "BRANCH": {
+            "covered": 1,
+            "missed": 1
+          },
+          "LINE": {
+            "covered": 12,
+            "missed": 1
+          },
+          "COMPLEXITY": {
+            "covered": 3,
+            "missed": 1
+          },
+          "METHOD": {
+            "covered": 3,
+            "missed": 0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "RestTariffClient": {
+          "INSTRUCTION": {
+            "covered": 48,
+            "missed": 0
+          },
+          "LINE": {
+            "covered": 14,
+            "missed": 0
+          },
+          "COMPLEXITY": {
+            "covered": 3,
+            "missed": 0
+          },
+          "METHOD": {
+            "covered": 3,
+            "missed": 0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "ManifestMapper": {
+          "INSTRUCTION": {
+            "covered": 83,
+            "missed": 52
+          },
+          "BRANCH": {
+            "covered": 12,
+            "missed": 0
+          },
+          "LINE": {
+            "covered": 20,
+            "missed": 21
+          },
+          "COMPLEXITY": {
+            "covered": 9,
+            "missed": 2
+          },
+          "METHOD": {
+            "covered": 3,
+            "missed": 2
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        },
+        "DynamoShipmentRepository": {
+          "INSTRUCTION": {
+            "covered": 345,
+            "missed": 1
+          },
+          "BRANCH": {
+            "covered": 6,
+            "missed": 2
+          },
+          "LINE": {
+            "covered": 75,
+            "missed": 0
+          },
+          "COMPLEXITY": {
+            "covered": 9,
+            "missed": 2
+          },
+          "METHOD": {
+            "covered": 7,
+            "missed": 0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0
+          }
+        }
+      },
+      "csv_matches_xml": true,
+      "html_report_verified": true
+    }
+  ]
+}

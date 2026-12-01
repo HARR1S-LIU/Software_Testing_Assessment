@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 15512097807,
+      "node_id": "MDg6QXJ0aWZhY3QxNTUxMjA5NzgwNw==",
+      "name": "baseline-reports",
+      "size_in_bytes": 421718,
+      "url": "https://api.github.com/repos/HARR1S-LIU/Software_Testing_Assessment/actions/artifacts/15512097807",
+      "archive_download_url": "https://api.github.com/repos/HARR1S-LIU/Software_Testing_Assessment/actions/artifacts/15512097807/zip",
+      "expired": false,
+      "digest": "sha256:6f1a3a7d2a1cb6ca7d1f59bb5a7629bbe0fbd85edb8d22fce3a36106ce48382e",
+      "created_at": "2026-12-01T16:36:17Z",
+      "updated_at": "2026-12-01T16:36:17Z",
+      "expires_at": "2027-03-01T16:35:32Z",
+      "workflow_run": {
+        "id": 46693032396,
+        "repository_id": 1478920455,
+        "head_repository_id": 1478920455,
+        "head_branch": "main",
+        "head_sha": "c923f927e4a0fa4abc999415ec5d9a6169f8902a"
+      }
+    },
+    {
+      "id": 15511336957,
+      "node_id": "MDg6QXJ0aWZhY3QxNTUxMTMzNjk1Nw==",
+      "name": "st-reports",
+      "size_in_bytes": 435938,
+      "url": "https://api.github.com/repos/HARR1S-LIU/Software_Testing_Assessment/actions/artifacts/15511336957",
+      "archive_download_url": "https://api.github.com/repos/HARR1S-LIU/Software_Testing_Assessment/actions/artifacts/15511336957/zip",
+      "expired": false,
+      "digest": "sha256:5d18c046de96a4df33cd184de504587504e35db731e7510562b830a5a4d8924c",
+      "created_at": "2026-12-01T16:36:30Z",
+      "updated_at": "2026-12-01T16:36:30Z",
+      "expires_at": "2027-03-01T16:35:32Z",
+      "workflow_run": {
+        "id": 46693032396,
+        "repository_id": 1478920455,
+        "head_repository_id": 1478920455,
+        "head_branch": "main",
+        "head_sha": "c923f927e4a0fa4abc999415ec5d9a6169f8902a"
+      }
+    }
+  ]
+}
