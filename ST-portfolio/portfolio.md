@@ -1,54 +1,120 @@
-# Software Testing Portfolio 2026/27 — Dispatch Manifest Hub
+# Software Testing 2026: Portfolio — Dispatch Manifest Hub
 
-## Project overview
+## Outline of the Software Being Tested
 
-The Dispatch Manifest Hub is a Java Spring Boot REST service for the CampusShop DataHub. It registers carrier manifests, prices parcels through an external tariff service, archives the original JSON in S3, and indexes shipments in DynamoDB. The original ten CW2 test methods remain in `src/test/java`; the fifteen new Software Testing methods are in `ST-test/src/test/java`. The project targets Java 21. Earlier evidence used Java 27; this transferred checkout was reverified on Java 21.0.5 on 1 December 2026.
+The Dispatch Manifest Hub is a Java 21 Spring Boot REST service for the CampusShop DataHub. It prices carrier manifests using an external tariff service, archives the original request bytes in Amazon S3 and indexes shipments in Amazon DynamoDB. It supports registration, retrieval, carrier listing and deletion. LocalStack provides the local AWS integration environment; Maven builds the service and runs tests.
 
-**Tech stack:** Java 21; Spring Boot REST API; Amazon S3 for original manifest storage; Amazon DynamoDB for shipment indexing and queries; LocalStack for local AWS integration tests; Maven for builds, tests and JaCoCo reports.
+**Auditable repository:** https://github.com/HARR1S-LIU/Software_Testing_Assessment
 
-**Repository:** https://github.com/HARR1S-LIU/Software_Testing_Assessment.git
+## Learning Outcomes
 
-## Learning outcomes
+The following sections retain the teacher template’s five learning outcomes and four assessment sub-criteria per outcome. The weights below are my chosen allocation; the template’s default is 20% for each LO. All chosen weights are multiples of 5% and total 100%. Each sub-criterion is self-rated from 0 to 5. The external marking guidance was not supplied with the template, so these are reasoned self-ratings, not official marks. Quiz results are not claimed as evidence.
 
-### LO1 — Requirements and testing strategy
+### 1. Analyze requirements to determine appropriate testing strategies — proposed weight 15%
 
-[LO1](LO1.md) analyses functional requirements for registration, pricing, evidence preservation, queries and deletion, alongside correctness, reliability, interoperability and maintainability. Financial errors, changed archive bytes and failed-write cleanup receive highest priority. Unit tests isolate arithmetic and mapping; mocked service and HTTP tests target failure branches; MockMvc tests exercise the API; a live LocalStack run checked one registration and deletion through a temporary runtime image. Each level answers a different question and has limits.
+#### 1.1 Range of requirements, functional requirements, measurable quality attributes, qualitative requirements — self-rating 4/5
 
-### LO2 — Test plan and instrumentation
+Requirements cover pricing, byte integrity, persistence and reliability; exact checks are linked to risk priorities. See [LO1.md](LO1.md) for the full discussion and linked evidence.
 
-[LO2](LO2.md) defines T01–T10 with inputs, expected outcomes, test level and evidence. Fixed manifests, tariff fixtures and an injected clock support repeatable results. The plan calls for contextual logs, response and backing-store assertions, and JaCoCo coverage. Its principal limitations are reliance on deterministic fixtures and mocks, with LocalStack, concurrency and sustained load requiring further evidence.
+#### 1.2 Level of requirements: system, integration and unit — self-rating 4/5
 
-### LO3 — Techniques, coverage and results
+Unit pricing/mapping, MockMvc API and LocalStack system checks address different levels. See [LO1.md](LO1.md) for the full discussion and linked evidence.
 
-[LO3](LO3.md) applies boundary values, equivalence classes, branch tests, fault injection, byte comparison and lifecycle testing. A fresh local Maven run on 1 December 2026 passed **10/10 existing CW2 tests** and **15/15 new ST tests**, with no failures, errors or skips. The new tests check half-up rounding and rated/unrated mapping; existing tests were repaired and strengthened to check archived bytes, retrieved content and the injected clock. The tariff HTTP client and mocked DynamoDB pagination now have direct tests. A live LocalStack check passed 15 assertions after fixing a 204 deletion that left the S3 object behind. A subsequent marker-style dry run passed the Dockerfile build, image save/load, health, registration and carrier lookup checks.
+#### 1.3 Identifying test approach for chosen attributes — self-rating 4/5
 
-### LO4 — Limitations and target comparison
+Boundary values, mocks, byte comparison and backing-store assertions match the selected risks. See [LO1.md](LO1.md) for the full discussion and linked evidence.
 
-[LO4](LO4.md) sets explicit targets for requirements, clean test runs, selected line and branch coverage, failure handling and a container-backed check. The current implemented suites meet the clean-run target. They have observations for T01–T10, including a 15-assertion live container scenario and a passing marker-style image save/load dry run. JaCoCo was measured per suite: baseline registration 42/44 lines and 2/2 branches; ST tariff client 14/14 lines, while DynamoDB is 75/75 lines and 6/8 branches under mocks. Mock fidelity, concurrent duplicates, live pagination and network behaviour remain material gaps. The hosted automation target is now met; both jobs and their artifacts were checked in [run 46693032396](https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396).
+#### 1.4 Assess the appropriateness of the chosen testing approach — self-rating 3/5
 
-### LO5 — Review and automated testing
+Mock and container strengths are compared, but concurrency and sustained-load behaviour remain untested. See [LO1.md](LO1.md) for the full discussion and linked evidence.
 
-[LO5](LO5.md) records confirmed review findings: UNRATED parcels lost their tariff code, registration bypassed the injected clock, some boolean assertions were ineffective, and one test fixture disagreed with its expected charge. These were fixed and covered by tests. A later live check also found and resolved a deletion path that left the S3 object behind. The workflow in `.github/workflows/tests.yml` has separate baseline and ST jobs, each running Maven verify and retaining Surefire and JaCoCo reports. Hosted CI is verified: [Actions run 46693032396](https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396) passed both jobs at commit `c923f927e4a0fa4abc999415ec5d9a6169f8902a` on Eclipse Temurin Java 21.0.13.1. Downloaded Surefire reports confirm 10/10 baseline and 15/15 ST methods, with zero failures, errors or skips. Both artifacts contain Surefire XML/text plus JaCoCo HTML, XML, CSV and execution data; the XML and CSV coverage totals agree. See [hosted evidence](evidence/hosted/46693032396/README.md).
+### 2. Design and implement comprehensive test plans with instrumented code — proposed weight 20%
+
+#### 2.1 Construction of the test plan — self-rating 4/5
+
+T01–T10 record inputs, expected outputs, test level and evidence. See [LO2.md](LO2.md) for the full discussion and linked evidence.
+
+#### 2.2 Evaluation of the quality of the test plan — self-rating 4/5
+
+Risk priority and traceability are reviewed against the covered cases and omitted scenarios. See [LO2.md](LO2.md) for the full discussion and linked evidence.
+
+#### 2.3 Instrumentation of the code — self-rating 4/5
+
+Maven Surefire, JaCoCo and diagnostic assertions provide repeatable test and coverage records. See [LO2.md](LO2.md) for the full discussion and linked evidence.
+
+#### 2.4 Evaluation of the instrumentation — self-rating 3/5
+
+The portfolio distinguishes executed coverage from assertion strength; performance telemetry and load measurement are absent. See [LO2.md](LO2.md) for the full discussion and linked evidence.
+
+### 3. Apply a wide variety of testing techniques and compute test coverage and yield according to a variety of criteria — proposed weight 30%
+
+#### 3.1 Range of techniques — self-rating 4/5
+
+Equivalence classes, boundaries, branch tests, fault injection, API lifecycle and byte comparison are exercised. See [LO3.md](LO3.md) for the full discussion and linked evidence.
+
+#### 3.2 Evaluation criteria for the adequacy of testing — self-rating 4/5
+
+Traceability, assertion strength, separate JaCoCo reports and repeatability define adequacy. See [LO3.md](LO3.md) for the full discussion and linked evidence.
+
+#### 3.3 Results of testing — self-rating 5/5
+
+Java 21 local and hosted runs passed 10/10 baseline and 15/15 ST tests; a 15-assertion LocalStack check and Docker dry run passed. See [LO3.md](LO3.md) for the full discussion and linked evidence.
+
+#### 3.4 Evaluation of the results — self-rating 4/5
+
+Initial failures, fixes, separate coverage totals and limits of mocked AWS calls are analysed. See [LO3.md](LO3.md) for the full discussion and linked evidence.
+
+### 4. Evaluate the limitations of a given testing process, using statistical methods where appropriate, and summarise outcomes — proposed weight 15%
+
+#### 4.1 Identifying gaps and omissions in the testing process — self-rating 4/5
+
+Concurrent duplicates, live pagination, cleanup failure, latency and sustained load are named explicitly. See [LO4.md](LO4.md) for the full discussion and linked evidence.
+
+#### 4.2 Identifying target coverage/performance levels for different testing procedures — self-rating 4/5
+
+Clean runs, traceability, selected class coverage, container integration and hosted CI have stated targets. See [LO4.md](LO4.md) for the full discussion and linked evidence.
+
+#### 4.3 Discussing how the testing carried out compares with target levels — self-rating 4/5
+
+Observed test, coverage, LocalStack and CI evidence is compared with the targets without treating pass rate as reliability. See [LO4.md](LO4.md) for the full discussion and linked evidence.
+
+#### 4.4 Discussion of what would be necessary to achieve the target levels — self-rating 3/5
+
+Next tests are specified, but concurrency, live pagination and load evidence have not been collected. See [LO4.md](LO4.md) for the full discussion and linked evidence.
+
+### 5. Conduct reviews, inspections, and design and implement automated testing processes — proposed weight 20%
+
+#### 5.1 Identify and apply review criteria to code and identify issues — self-rating 4/5
+
+Review found tariff-code loss, clock bypass, pagination omission and incomplete deletion; fixes were tested. See [LO5.md](LO5.md) for the full discussion and linked evidence.
+
+#### 5.2 Construct an appropriate CI pipeline for the software — self-rating 4/5
+
+Independent Java 21 baseline and ST jobs run Maven verify and upload Surefire/JaCoCo artifacts. See [LO5.md](LO5.md) for the full discussion and linked evidence.
+
+#### 5.3 Automate some aspects of the testing — self-rating 4/5
+
+JUnit, Mockito, MockMvc, Maven and JaCoCo automate unit, API and coverage checks. See [LO5.md](LO5.md) for the full discussion and linked evidence.
+
+#### 5.4 Demonstrate the CI pipeline functions as expected — self-rating 5/5
+
+Hosted jobs passed on the tested commit; both downloaded artifacts were parsed and checked. See [LO5.md](LO5.md) for the full discussion and linked evidence.
 
 ## Proposed grading scheme and self-assessment
 
-This is a proposed allocation for this portfolio, not an official marking rubric. Each learning-outcome weight is a multiple of 5%, and the five weights total 100%. The self-awarded marks are evidence-based estimates, not a predicted examiner grade.
+The self-rating for each LO is the sum of its four 0–5 sub-criterion scores. Its contribution is `weight × (sub-criterion total ÷ 20)`. This uses the teacher template’s scoring structure while retaining my chosen LO weights.
 
-| Learning outcome | Proposed weight | Self-awarded marks | Evidence and reason for deduction |
-| --- | ---: | ---: | --- |
-| [LO1 — Strategy](LO1.md) | 15% | 12/15 | Requirements, risk priorities and test levels are explained; concurrent and live operational risks are only partly addressed. |
-| [LO2 — Test plan](LO2.md) | 20% | 16/20 | T01–T10 trace inputs, expected results and evidence; fixtures and checks are repeatable, but some side-effect and load scenarios are missing. |
-| [LO3 — Testing and results](LO3.md) | 30% | 25/30 | 25/25 local and hosted tests pass, with separate JaCoCo reports and a 15-assertion LocalStack check; coverage and live breadth remain limited. |
-| [LO4 — Evaluation](LO4.md) | 15% | 11/15 | Targets are compared with results and gaps are acknowledged; live pagination, concurrency and cleanup-failure behaviour are untested. |
-| [LO5 — Review and automation](LO5.md) | 20% | 17/20 | Confirmed defects were fixed and both Java 21 CI jobs retained reports; no hosted failure/recovery demonstration or sustained-load automation was performed. |
-| **Total** | **100%** | **81/100** | **Strong, reproducible evidence with clearly stated remaining risks.** |
+| LO | Chosen weight | Four sub-criterion ratings | Total /20 | Weighted contribution |
+| --- | ---: | --- | ---: | ---: |
+| [LO1](LO1.md) | 15% | 1.1: 4/5, 1.2: 4/5, 1.3: 4/5, 1.4: 3/5 | 15/20 | 11.25/100 |
+| [LO2](LO2.md) | 20% | 2.1: 4/5, 2.2: 4/5, 2.3: 4/5, 2.4: 3/5 | 15/20 | 15/100 |
+| [LO3](LO3.md) | 30% | 3.1: 4/5, 3.2: 4/5, 3.3: 5/5, 3.4: 4/5 | 17/20 | 25.5/100 |
+| [LO4](LO4.md) | 15% | 4.1: 4/5, 4.2: 4/5, 4.3: 4/5, 4.4: 3/5 | 15/20 | 11.25/100 |
+| [LO5](LO5.md) | 20% | 5.1: 4/5, 5.2: 4/5, 5.3: 4/5, 5.4: 5/5 | 17/20 | 17/100 |
+| **Total** | **100%** | **20 criteria** | — | **80/100** |
 
-The weight gives the largest share to LO3 because executing and interpreting tests is the core of this Software Testing portfolio. LO2 and LO5 each receive 20% for traceable planning and review/automation. LO1 and LO4 each receive 15% for strategy and critical evaluation. The self-grade totals 12 + 16 + 25 + 11 + 17 = **81/100**. It does not treat 25 passing methods as a reliability percentage; the deductions reflect the specific limitations recorded in [LO4](LO4.md).
+The earlier 81/100 estimate gave each LO a single informal mark. Applying the template’s twenty 0–5 sub-criteria gives **80/100**. Deductions reflect missing concurrent, live pagination, cleanup-failure and load tests, and limited instrumentation beyond test/coverage reports. A 25/25 passing method count is not a reliability percentage.
 
 ## Evidence and limits
 
-Run baseline tests with `mvn clean verify` and ST additions with `mvn -Pst-tests clean verify`. Each run writes generated classes and reports under `target/`, which is ignored by Git and can be regenerated. Earlier local evidence used cached dependencies and Java 27. The fresh runs used Java 21.0.5 and an isolated Maven cache; the CI workflow specifies Temurin Java 21. Coverage figures are reported separately for each suite in LO3. The 15-assertion LocalStack check and passing marker-style Docker dry run are recorded in [system evidence](evidence/system-check.md). Hosted CI is verified: [Actions run 46693032396](https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46693032396) passed both jobs at commit `c923f927e4a0fa4abc999415ec5d9a6169f8902a` on Eclipse Temurin Java 21.0.13.1. Downloaded Surefire reports confirm 10/10 baseline and 15/15 ST methods, with zero failures, errors or skips. Both artifacts contain Surefire XML/text plus JaCoCo HTML, XML, CSV and execution data; the XML and CSV coverage totals agree. See [hosted evidence](evidence/hosted/46693032396/README.md). There is no useful fixed test-count threshold.
-
-## Fresh verification of the transferred checkout
-
-On 1 December 2026, Java 21.0.5 verification passed **25/25 methods (10 baseline + 15 ST)** after restoring missing production fixes. The initial ST run had three failures, retained alongside corrected Surefire and full JaCoCo reports in [verification evidence](evidence/verification-2026-12-01.md). Whole-project line/branch coverage is 58.45%/75.00% for baseline and 55.12%/65.63% for ST, reported separately. The earlier Docker and LocalStack evidence was preserved, not rerun.
+The [baseline and ST suites](LO3.md) passed 10/10 and 15/15 methods locally and on Java 21 GitHub Actions. [Hosted evidence](evidence/hosted/46693032396/README.md) includes parsed Surefire and JaCoCo artifacts; [the latest checked run](https://github.com/HARR1S-LIU/Software_Testing_Assessment/actions/runs/46695849420) passed both jobs. A [15-assertion LocalStack check and marker-style Docker dry run](evidence/system-check.md) passed separately. The three initial local ST failures and the corrected results are retained in [verification evidence](evidence/verification-2026-12-01.md). JaCoCo coverage is reported separately for baseline and ST, and mocked AWS coverage does not prove live pagination. The detailed LO files hold the full test plan, findings and limitations.
